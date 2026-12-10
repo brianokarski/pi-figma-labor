@@ -159,7 +159,7 @@ Tools are registered when the desktop MCP server is enabled. `/figma-mcp` to see
 | `figma-slides-create` | Create slides, rows, focused-slide content, grids, and transitions |
 | `figma-design-system` | Work with variables, tokens, components, variants, and styles      |
 | `figma-select`        | Find, inspect, extract, and batch-select Figma nodes               |
-| `figma-moodboard`     | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain). Based on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza) |
+| `moodboard`           | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain). Based on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza) |
 | `figma-prototype`     | (WIP) Prototype flows, reactions, transitions, and start points    |
 
 ## Development
@@ -174,7 +174,7 @@ This rebundles `bridge.js` into the `extensions/` directory.
 
 ## Moodboards
 
-The `figma-moodboard` skill turns selected images into a composed board. It reads each image's real pixel size, so by default nothing gets cropped. It's a Labor take on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza).
+The `moodboard` skill (`/moodboard`) turns selected images into a composed board. It reads each image's real pixel size, so by default nothing gets cropped. It's a Labor take on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza).
 
 ### How to use it
 
@@ -239,5 +239,5 @@ cd claude && npm install && npm run build
 ## Credits
 
 - [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) and [mkaralevich/figma-labor](https://github.com/mkaralevich/figma-labor): the pi extension, bridge, skills and Figma plugin this fork builds on.
-- [ptnza/Moodboard-3000](https://github.com/ptnza/Moodboard-3000): the moodboard layout plugin that `figma-moodboard` reimplements through Labor. Get the real plugin on [Figma Community](https://www.figma.com/community/plugin/1616902199522165388).
+- [ptnza/Moodboard-3000](https://github.com/ptnza/Moodboard-3000): the moodboard layout plugin that `moodboard` reimplements through Labor. Get the real plugin on [Figma Community](https://www.figma.com/community/plugin/1616902199522165388).
 

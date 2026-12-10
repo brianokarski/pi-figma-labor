@@ -1,5 +1,5 @@
 ---
-name: figma-moodboard
+name: moodboard
 description: Use when the user wants to moodboard images, build a moodboard, arrange reference images, or lay out a set of images into a composed board in Figma. Reads each image's true aspect ratio and arranges them WITHOUT cropping by default (justified rows / masonry / contain), with optional crop-to-fill modes. Inspired by the Moodboard 3000 plugin but driven entirely through Labor.
 ---
 
