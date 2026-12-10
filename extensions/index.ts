@@ -101,13 +101,6 @@ let bridgeProc: ChildProcess | null = null;
 let bridgeStartedByUs = false;
 let cachedStatus: BridgeStatus | null = null;
 
-function footerSymbols(fileCount: number, mcpReady: boolean): string {
-  const plugin =
-    fileCount === 0 ? "◌" : fileCount === 1 ? "P" : `P${fileCount}`;
-  const mcp = mcpReady ? "M" : "◌";
-  return `${plugin} ${mcp}`;
-}
-
 function connectedFileCount(status: BridgeStatus): number {
   if (status.plugin !== "connected") return 0;
   return status.files?.length || 1;
@@ -123,6 +116,7 @@ function isStaleSessionContextError(error: unknown): boolean {
 function updateFooterStatus(ctx: {
   ui: {
     setStatus: (key: string, value: string | undefined) => void;
+    theme?: { fg?: (color: string, text: string) => string };
   };
 }): boolean {
   try {
@@ -130,10 +124,17 @@ function updateFooterStatus(ctx: {
       ctx.ui.setStatus("labor", undefined);
       return true;
     }
-    ctx.ui.setStatus(
-      "labor",
-      `labor ${footerSymbols(connectedFileCount(cachedStatus), mcpConnected)}`,
-    );
+    // brianokarski: "figma labor ◌", label dim; the ◌ is bright when the
+    // plugin is connected (with a count for several files), dim when not.
+    const count = connectedFileCount(cachedStatus);
+    const symbol = count > 1 ? `◌${count}` : "◌";
+    let styled = `figma labor ${symbol}`;
+    try {
+      const theme = ctx.ui.theme;
+      if (theme?.fg)
+        styled = theme.fg("dim", "figma labor ") + theme.fg(count > 0 ? "text" : "dim", symbol);
+    } catch {}
+    ctx.ui.setStatus("labor", styled);
     return true;
   } catch (error) {
     if (isStaleSessionContextError(error)) return false;

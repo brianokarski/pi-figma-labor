@@ -1,0 +1,11 @@
+{
+  "name": "pi-figma-labor",
+  "owner": { "name": "Brian Okarski", "url": "https://github.com/brianokarski" },
+  "plugins": [
+    {
+      "name": "figma-labor",
+      "source": "./",
+      "description": "Drive Figma from Claude Code through the Pi Labor plugin."
+    }
+  ]
+}

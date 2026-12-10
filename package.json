@@ -1,0 +1,25 @@
+{
+  "name": "pi-figma-labor",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Connects pi and Claude Code to Figma via a local bridge + Figma plugin (Design, FigJam, Slides), plus Figma MCP integration.",
+  "keywords": [
+    "pi-package",
+    "figma",
+    "mcp",
+    "claude-code"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}

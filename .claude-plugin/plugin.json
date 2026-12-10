@@ -1,0 +1,9 @@
+{
+  "name": "figma-labor",
+  "version": "0.2.0",
+  "description": "Drive Figma (Design, FigJam, Slides) from Claude Code through the Pi Labor plugin: read and edit nodes, components, variables, auto-layout, and run Plugin API scripts. Same tools and skills as the pi extension.",
+  "author": { "name": "Brian Okarski", "url": "https://github.com/brianokarski" },
+  "homepage": "https://github.com/brianokarski/pi-figma-labor",
+  "repository": "https://github.com/brianokarski/pi-figma-labor",
+  "keywords": ["figma", "figjam", "design", "mcp"]
+}

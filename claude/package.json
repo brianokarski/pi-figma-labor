@@ -1,0 +1,12 @@
+{
+  "name": "pi-figma-labor-claude",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/labor-mcp.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/labor-mcp.mjs --alias:@mariozechner/pi-ai=./src/pi-ai-shim.ts --alias:@sinclair/typebox=./node_modules/@sinclair/typebox/build/esm/index.mjs --external:@mariozechner/pi-coding-agent --define:import.meta.url=__LABOR_EXT_URL \"--banner:js=const __LABOR_EXT_URL = new URL('../../extensions/index.ts', import.meta.url).href;\""
+  },
+  "devDependencies": {
+    "@sinclair/typebox": "^0.34.0",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -17,11 +17,32 @@ Connects [pi-coding-agent](https://github.com/badlogic/pi-mono) to Figma.
 . Figma canvas
 ```
 
+> Fork of [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) with **Claude Code support** and a **moodboard skill**.
+
 ## Install
 
+### pi
+
 ```
-pi install https://github.com/mkaralevich/pi-figma-labor
+pi install https://github.com/brianokarski/pi-figma-labor
 ```
+
+### Claude Code
+
+```
+/plugin install figma-labor --marketplace brianokarski/pi-figma-labor
+```
+
+Or from a shell:
+
+```
+claude plugin marketplace add brianokarski/pi-figma-labor
+claude plugin install figma-labor@pi-figma-labor
+```
+
+Claude Code runs the same extension through a small MCP server (`claude/dist/labor-mcp.mjs`): the same `labor_*` tools, the same bridge, the same skills, and the Labor guide (`extensions/prompt.md`) as the server's instructions. When the Figma desktop MCP is enabled, its tools are proxied too, like in pi. Requires Node 20+.
+
+pi and Claude Code share one bridge on `127.0.0.1:3846`. Open the plugin in several Figma files to give each agent its own file.
 
 ## Use
 
@@ -135,6 +156,7 @@ Tools are registered when the desktop MCP server is enabled. `/figma-mcp` to see
 | `figma-slides-create` | Create slides, rows, focused-slide content, grids, and transitions |
 | `figma-design-system` | Work with variables, tokens, components, variants, and styles      |
 | `figma-select`        | Find, inspect, extract, and batch-select Figma nodes               |
+| `figma-moodboard`     | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain) |
 | `figma-prototype`     | (WIP) Prototype flows, reactions, transitions, and start points    |
 
 ## Development
@@ -146,3 +168,11 @@ cd bridge-src && npm install && npm run build
 ```
 
 This rebundles `bridge.js` into the `extensions/` directory.
+
+## Claude Code development
+
+The MCP server loads `extensions/index.ts` against a stand-in for pi's extension API, so tool changes land in both agents. After editing the extension, rebuild the bundle:
+
+```bash
+cd claude && npm install && npm run build
+```

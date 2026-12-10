@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "labor": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/claude/dist/labor-mcp.mjs"]
+    }
+  }
+}
