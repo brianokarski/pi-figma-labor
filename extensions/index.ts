@@ -6,7 +6,7 @@
  *
  * Requires:
  *   1. Bridge server running at http://127.0.0.1:3846  (start with /figma-labor-start)
- *   2. Pi Labor plugin open inside Figma desktop app (figma-plugin/manifest.json)
+ *   2. Labor plugin open inside Figma desktop app (figma-plugin/manifest.json)
  *
  * Tools registered:
  *   labor_get_selection       Get currently selected nodes
@@ -51,7 +51,7 @@ const PROMPT_PATH = join(__dirname, "prompt.md");
 const PROMPT_TEMPLATE = readFileSync(PROMPT_PATH, "utf8");
 const DISCONNECTED_PROMPT = `## Figma labor
 
-- Pi Labor plugin: not connected. Labor tools fail until the user opens it in Figma (Plugins → Development → Pi Labor).
+- Labor plugin: not connected. Labor tools fail until the user opens it in Figma (Plugins → Development → Labor).
 - If the task involves Figma, call \`labor_list_files\` to recheck the connection before asking the user for screenshots or exports.
 - Once connected, read ${PROMPT_PATH} for Labor rules before the first canvas read or write. It is injected automatically from the next prompt on.`;
 
@@ -124,15 +124,15 @@ function updateFooterStatus(ctx: {
       ctx.ui.setStatus("labor", undefined);
       return true;
     }
-    // brianokarski: "figma labor ◌", label dim; the ◌ is bright when the
+    // brianokarski: "labor ◌", label dim; the ◌ is bright when the
     // plugin is connected (with a count for several files), dim when not.
     const count = connectedFileCount(cachedStatus);
     const symbol = count > 1 ? `◌${count}` : "◌";
-    let styled = `figma labor ${symbol}`;
+    let styled = `labor ${symbol}`;
     try {
       const theme = ctx.ui.theme;
       if (theme?.fg)
-        styled = theme.fg("dim", "figma labor ") + theme.fg(count > 0 ? "text" : "dim", symbol);
+        styled = theme.fg("dim", "labor ") + theme.fg(count > 0 ? "text" : "dim", symbol);
     } catch {}
     ctx.ui.setStatus("labor", styled);
     return true;
@@ -344,7 +344,7 @@ async function runBridgeTool(
       content: [
         {
           type: "text" as const,
-          text: "Figma plugin is not connected. Open the Pi Labor plugin in Figma (Menu → Plugins → Development → Pi Labor).",
+          text: "Figma plugin is not connected. Open the Labor plugin in Figma (Menu → Plugins → Development → Labor).",
         },
       ],
       isError: true,

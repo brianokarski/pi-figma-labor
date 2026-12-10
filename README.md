@@ -48,7 +48,7 @@ pi and Claude Code share one bridge on `127.0.0.1:3846`. Open the plugin in seve
 
 - Bridge auto-starts when pi (or Claude Code) launches
 - Import the Figma plugin once: Figma desktop → **Plugins → Development → Import plugin from manifest…** → pick `figma-plugin/manifest.json` from this repo
-- Open it in Figma Design, FigJam, or Slides: **Plugins → Development → Pi Labor**, and keep its window open
+- Open it in Figma Design, FigJam, or Slides: **Plugins → Development → Labor**, and keep its window open
 - Ask your agent to do things
 
 `figma-plugin/` is the Labor plugin from [mkaralevich/figma-labor](https://github.com/mkaralevich/figma-labor) (`plugin/`), with its own local ID so it doesn't depend on a published Community plugin.
@@ -86,7 +86,7 @@ labor P2 M    plugin is open in 2 files
 
 ### Multiple files
 
-Open _Pi Labor_ in several files and run one agent per file. The bridge keeps a connection per file, and each agent (subagents included) targets one:
+Open _Labor_ in several files and run one agent per file. The bridge keeps a connection per file, and each agent (subagents included) targets one:
 
 - `labor_list_files` lists the connected files; `labor_use_file` picks one by name or connection id
 - With a single file connected, an agent's first Labor call pins it to that file, so a file opened later can't redirect its writes

@@ -3,7 +3,7 @@
 figma.showUI(__html__, {
   width: 220,
   height: 120,
-  title: "Pi Labor",
+  title: "Labor",
   themeColors: true,
 });
 

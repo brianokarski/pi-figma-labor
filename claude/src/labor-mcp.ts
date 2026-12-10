@@ -96,7 +96,7 @@ async function handle(msg: { id?: string | number; method: string; params?: Reco
         reply({
           protocolVersion: (params?.protocolVersion as string) ?? "2025-06-18",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "figma-labor", version: "0.2.1" },
+          serverInfo: { name: "figma-labor", version: "0.2.2" },
           instructions: await instructions(),
         });
         return;
