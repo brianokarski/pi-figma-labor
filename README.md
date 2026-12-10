@@ -220,7 +220,7 @@ The `figma-moodboard` skill turns selected images into a composed board. It read
 | Columns | 4 | Masonry, Fill grid |
 | Corner radius | 8 | All modes |
 
-You can set these in the request, for example *"moodboard these as masonry, 3 columns, 24px gap, no rounded corners"*, and the agent uses them without asking again.
+You can set these in the request, for example *"moodboard these as masonry, 3 columns, 24px gap, no rounded corners"*, and the agent fills them into the menu so you only have to confirm.
 
 ### Tips
 
