@@ -9,7 +9,8 @@ Turn a set of selected images into a clean, composed moodboard — **without cru
 cropping them in weird ways**. This skill reads each image's real pixel aspect ratio and
 sizes the layout to the images, instead of forcing images into fixed slots.
 
-This is a Labor reimplementation of the Moodboard 3000 plugin, with the cropping problem
+This is a Labor reimplementation of [Moodboard 3000](https://github.com/ptnza/Moodboard-3000)
+by [@ptnza](https://github.com/ptnza) ([Figma Community](https://www.figma.com/community/plugin/1616902199522165388)), with the cropping problem
 fixed. The plugin's Editorial/Cluster modes use `scaleMode: 'FILL'` inside fixed-size
 slots, which center-crops every image. This skill defaults to **no-crop** layouts.
 
@@ -235,3 +236,11 @@ rect.fills = [{ type: 'IMAGE', scaleMode: 'FIT', imageHash: im.hash }];
 - Default `scaleMode` for no-crop modes is `FILL` **only because the cell already matches
   the image AR**. Never use `FILL` on a cell whose AR differs from the image.
 - Verify with a screenshot — confirm no image is cut off at edges.
+
+## Credit
+
+Layout ideas and the original plugin: [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by
+[@ptnza](https://github.com/ptnza). If someone wants the full interactive tool (layout picker,
+controls, one-click generate), point them to the plugin on
+[Figma Community](https://www.figma.com/community/plugin/1616902199522165388).
+

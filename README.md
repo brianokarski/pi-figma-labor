@@ -17,7 +17,7 @@ Connects [pi-coding-agent](https://github.com/badlogic/pi-mono) to Figma.
 . Figma canvas
 ```
 
-> Fork of [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) with **Claude Code support** and a **moodboard skill**.
+> Fork of [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) with **Claude Code support** and a **moodboard skill** (a Labor take on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza)).
 
 ## Install
 
@@ -159,7 +159,7 @@ Tools are registered when the desktop MCP server is enabled. `/figma-mcp` to see
 | `figma-slides-create` | Create slides, rows, focused-slide content, grids, and transitions |
 | `figma-design-system` | Work with variables, tokens, components, variants, and styles      |
 | `figma-select`        | Find, inspect, extract, and batch-select Figma nodes               |
-| `figma-moodboard`     | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain) |
+| `figma-moodboard`     | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain). Based on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza) |
 | `figma-prototype`     | (WIP) Prototype flows, reactions, transitions, and start points    |
 
 ## Development
@@ -179,3 +179,9 @@ The MCP server loads `extensions/index.ts` against a stand-in for pi's extension
 ```bash
 cd claude && npm install && npm run build
 ```
+
+## Credits
+
+- [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) and [mkaralevich/figma-labor](https://github.com/mkaralevich/figma-labor): the pi extension, bridge, skills and Figma plugin this fork builds on.
+- [ptnza/Moodboard-3000](https://github.com/ptnza/Moodboard-3000): the moodboard layout plugin that `figma-moodboard` reimplements through Labor. Get the real plugin on [Figma Community](https://www.figma.com/community/plugin/1616902199522165388).
+
