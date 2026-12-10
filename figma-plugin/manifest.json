@@ -1,0 +1,17 @@
+{
+  "name": "Pi Labor",
+  "id": "pi-figma-labor-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "capabilities": [],
+  "permissions": ["teamlibrary"],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma", "figjam", "slides"],
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:3846", "ws://localhost:3846"],
+    "devAllowedDomains": ["http://localhost:3846", "ws://localhost:3846"],
+    "reasoning": "Connects to the local figma-labor bridge so pi and Claude Code can read and edit the open file"
+  }
+}

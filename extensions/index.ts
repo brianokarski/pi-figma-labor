@@ -6,7 +6,7 @@
  *
  * Requires:
  *   1. Bridge server running at http://127.0.0.1:3846  (start with /figma-labor-start)
- *   2. figma-labor plugin open inside Figma desktop app
+ *   2. Pi Labor plugin open inside Figma desktop app (figma-plugin/manifest.json)
  *
  * Tools registered:
  *   labor_get_selection       Get currently selected nodes
@@ -51,7 +51,7 @@ const PROMPT_PATH = join(__dirname, "prompt.md");
 const PROMPT_TEMPLATE = readFileSync(PROMPT_PATH, "utf8");
 const DISCONNECTED_PROMPT = `## Figma labor
 
-- figma-labor plugin: not connected. Labor tools fail until the user opens the plugin in Figma (Plugins → Development → figma-labor).
+- Pi Labor plugin: not connected. Labor tools fail until the user opens it in Figma (Plugins → Development → Pi Labor).
 - If the task involves Figma, call \`labor_list_files\` to recheck the connection before asking the user for screenshots or exports.
 - Once connected, read ${PROMPT_PATH} for Labor rules before the first canvas read or write. It is injected automatically from the next prompt on.`;
 
@@ -344,7 +344,7 @@ async function runBridgeTool(
       content: [
         {
           type: "text" as const,
-          text: "Figma plugin is not connected. Open the figma-labor plugin in Figma (Menu → Plugins → Development → figma-labor).",
+          text: "Figma plugin is not connected. Open the Pi Labor plugin in Figma (Menu → Plugins → Development → Pi Labor).",
         },
       ],
       isError: true,

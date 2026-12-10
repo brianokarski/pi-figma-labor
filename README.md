@@ -46,9 +46,12 @@ pi and Claude Code share one bridge on `127.0.0.1:3846`. Open the plugin in seve
 
 ## Use
 
-- Bridge auto-starts when pi launches
-- Open _Pi Labor_ in Figma Design, FigJam, or Figma Slides ([Shopify](https://www.figma.com/community/plugin/1611556075783258900/figma-labor) | [Public](https://www.figma.com/community/plugin/1613311015678232787))
-- Ask your `pi` to do things
+- Bridge auto-starts when pi (or Claude Code) launches
+- Import the Figma plugin once: Figma desktop → **Plugins → Development → Import plugin from manifest…** → pick `figma-plugin/manifest.json` from this repo
+- Open it in Figma Design, FigJam, or Slides: **Plugins → Development → Pi Labor**, and keep its window open
+- Ask your agent to do things
+
+`figma-plugin/` is the Labor plugin from [mkaralevich/figma-labor](https://github.com/mkaralevich/figma-labor) (`plugin/`), with its own local ID so it doesn't depend on a published Community plugin.
 
 Extension includes **Desktop Figma MCP**. To enable:
 

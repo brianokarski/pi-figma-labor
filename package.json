@@ -1,6 +1,6 @@
 {
   "name": "pi-figma-labor",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Connects pi and Claude Code to Figma via a local bridge + Figma plugin (Design, FigJam, Slides), plus Figma MCP integration.",
   "keywords": [

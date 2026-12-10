@@ -2627,7 +2627,7 @@ var PROMPT_PATH = join(__dirname, "prompt.md");
 var PROMPT_TEMPLATE = readFileSync(PROMPT_PATH, "utf8");
 var DISCONNECTED_PROMPT = `## Figma labor
 
-- figma-labor plugin: not connected. Labor tools fail until the user opens the plugin in Figma (Plugins \u2192 Development \u2192 figma-labor).
+- Pi Labor plugin: not connected. Labor tools fail until the user opens it in Figma (Plugins \u2192 Development \u2192 Pi Labor).
 - If the task involves Figma, call \`labor_list_files\` to recheck the connection before asking the user for screenshots or exports.
 - Once connected, read ${PROMPT_PATH} for Labor rules before the first canvas read or write. It is injected automatically from the next prompt on.`;
 var BRIDGE_URL = "http://127.0.0.1:3846";
@@ -2798,7 +2798,7 @@ async function runBridgeTool(command, params, opts) {
       content: [
         {
           type: "text",
-          text: "Figma plugin is not connected. Open the figma-labor plugin in Figma (Menu \u2192 Plugins \u2192 Development \u2192 figma-labor)."
+          text: "Figma plugin is not connected. Open the Pi Labor plugin in Figma (Menu \u2192 Plugins \u2192 Development \u2192 Pi Labor)."
         }
       ],
       isError: true
@@ -4087,7 +4087,7 @@ async function handle(msg) {
         reply({
           protocolVersion: params?.protocolVersion ?? "2025-06-18",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "figma-labor", version: "0.2.0" },
+          serverInfo: { name: "figma-labor", version: "0.2.1" },
           instructions: await instructions()
         });
         return;
