@@ -172,6 +172,62 @@ cd bridge-src && npm install && npm run build
 
 This rebundles `bridge.js` into the `extensions/` directory.
 
+## Moodboards
+
+The `figma-moodboard` skill turns selected images into a composed board. It reads each image's real pixel size, so by default nothing gets cropped. It's a Labor take on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza).
+
+### How to use it
+
+1. Open Labor in a Figma Design file.
+2. Select the images you want on the board: image layers, or frames and shapes with image fills. Up to about 40.
+3. Ask your agent, for example: *"moodboard these"*, *"make a moodboard from my selection"*, or *"lay these out as a board"*.
+4. The agent reports how many images it found and shows the layout menu below. Pick a mode, and change any settings you want, or say *"go"* for the defaults.
+5. It builds the board in a new frame next to your selection and checks it with a screenshot.
+
+### Layouts
+
+| Mode | Crops? | How it works | Good for |
+| --- | --- | --- | --- |
+| **1. Justified rows** (default) | No | Every image in a row shares a height; widths follow each image's shape, so rows fill the board edge to edge | Mixed shapes, most moodboards |
+| **2. Masonry** | No | Fixed number of columns; heights follow each image's shape, Pinterest-style | Lots of portrait images |
+| **3. Contain** | No | Equal cells; each whole image is fitted inside its cell with empty space around it | When the board size or grid must stay fixed |
+| **4. Fill grid** | **Yes** | Equal tiles; images are cropped to fill them | A tight, uniform, full-bleed grid |
+
+```
+1) Justified rows          2) Masonry
+┌────┐┌──────┐┌───┐        ┌────┐┌────┐┌────┐
+│    ││      ││   │        │    ││    ││    │
+└────┘└──────┘└───┘        │    │└────┘│    │
+┌──────┐┌───┐┌────┐        └────┘┌────┐└────┘
+│      ││   ││    │        ┌────┐│    │┌────┐
+└──────┘└───┘└────┘        └────┘└────┘└────┘
+
+3) Contain                 4) Fill grid (crops)
+┌────────┐┌────────┐       ┌──────┐┌──────┐┌──────┐
+│ ▓▓▓▓▓▓ ││  ▓▓▓▓  │       │██████││██████││██████│
+│ ▓▓▓▓▓▓ ││  ▓▓▓▓  │       └──────┘└──────┘└──────┘
+└────────┘└────────┘       ┌──────┐┌──────┐┌──────┐
+                           │██████││██████││██████│
+                           └──────┘└──────┘└──────┘
+```
+
+### Settings
+
+| Setting | Default | Applies to |
+| --- | --- | --- |
+| Board width | 1600 | All modes |
+| Gap between images | 16 | All modes |
+| Columns | 4 | Masonry, Fill grid |
+| Corner radius | 8 | All modes |
+
+You can set these in the request, for example *"moodboard these as masonry, 3 columns, 24px gap, no rounded corners"*, and the agent uses them without asking again.
+
+### Tips
+
+- If the agent finds 0 images, your selection has no image fills. Select the image layers themselves.
+- Images that were already cropped on the canvas still come out uncropped: the skill uses the original image size, not the layer's current size.
+- For the full interactive plugin with live controls, use [Moodboard 3000 on Figma Community](https://www.figma.com/community/plugin/1616902199522165388).
+
 ## Claude Code development
 
 The MCP server loads `extensions/index.ts` against a stand-in for pi's extension API, so tool changes land in both agents. After editing the extension, rebuild the bundle:
