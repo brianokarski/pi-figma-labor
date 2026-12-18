@@ -292,6 +292,10 @@ return {
 
 ### Typography variables
 
+> Fonts for text styles and `fontFamily` variables must be active before `loadFontAsync()`.
+> If one isn't, use the `rightfont` skill. Never substitute.
+
+
 - Typography tokens can bind to:
   - `fontFamily`
   - `fontStyle`

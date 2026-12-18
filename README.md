@@ -17,7 +17,7 @@ Connects [pi-coding-agent](https://github.com/badlogic/pi-mono) to Figma.
 . Figma canvas
 ```
 
-> Fork of [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) with **Claude Code support** and a **moodboard skill** (a Labor take on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza)).
+> Fork of [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) with **Claude Code support**, **RightFont font activation** and a **moodboard skill** (a Labor take on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza)).
 
 ## Install
 
@@ -29,15 +29,17 @@ pi install https://github.com/brianokarski/pi-figma-labor
 
 ### Claude Code
 
-```
-/plugin install figma-labor --marketplace brianokarski/pi-figma-labor
-```
-
-Or from a shell:
+This repo is its own plugin marketplace (it isn't listed in Anthropic's directory). Inside Claude Code:
 
 ```
-claude plugin marketplace add brianokarski/pi-figma-labor
-claude plugin install figma-labor@pi-figma-labor
+/plugin marketplace add brianokarski/pi-figma-labor
+/plugin install figma-labor@pi-figma-labor
+```
+
+Or from a shell, in one step:
+
+```
+claude plugin install figma-labor --marketplace brianokarski/pi-figma-labor
 ```
 
 Claude Code runs the same extension through a small MCP server (`claude/dist/labor-mcp.mjs`): the same `labor_*` tools, the same bridge, the same skills, and the Labor guide (`extensions/prompt.md`) as the server's instructions. When the Figma desktop MCP is enabled, its tools are proxied too, like in pi. Requires Node 20+.
@@ -159,8 +161,39 @@ Tools are registered when the desktop MCP server is enabled. `/figma-mcp` to see
 | `figma-slides-create` | Create slides, rows, focused-slide content, grids, and transitions |
 | `figma-design-system` | Work with variables, tokens, components, variants, and styles      |
 | `figma-select`        | Find, inspect, extract, and batch-select Figma nodes               |
-| `moodboard`           | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain). Based on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza) |
 | `figma-prototype`     | (WIP) Prototype flows, reactions, transitions, and start points    |
+
+## Fork-only skills
+
+Not in [upstream](https://github.com/mkaralevich/pi-figma-labor); added in this fork.
+
+| Skill       | Description |
+| ----------- | ----------- |
+| `moodboard` | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain). Based on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza). See [Moodboards](#moodboards) |
+| `rightfont` | Turn on fonts a task names through the [RightFont](https://rightfontapp.com) MCP, and make the open Figma file pick them up, instead of falling back to Inter. See [Fonts (RightFont)](#fonts-rightfont) |
+
+## Fonts (RightFont)
+
+If the [RightFont](https://rightfontapp.com) MCP server is connected, a font named in a prompt gets
+turned on before the build instead of silently falling back to Inter. The `rightfont` skill handles it:
+
+1. Check whether Figma already lists the font (`listAvailableFontsAsync`)
+2. Find it in RightFont (`search_fonts`), turn on only the styles needed, **temporarily** (`activate_fonts`)
+3. Not in the library: try Google Fonts (`add_google_font`). Not anywhere: suggest alternatives (`find_alternatives`) and ask
+4. Make Figma see it, then `loadFontAsync` and build
+
+**Step 4 is the catch.** An open Figma file doesn't pick up newly activated fonts on a timer. It only
+re-reads them when the mouse moves while Figma is the front app. Bringing it to the front, sending
+events to its process, or moving the cursor over it in the background all fail.
+`skills/rightfont/scripts/figma-font-refresh.swift` (macOS) brings Figma to the front, wiggles
+the cursor over its window, then puts the cursor back and returns focus, in about a second. New fonts
+show up within 3–6 seconds.
+
+```bash
+cd skills/rightfont/scripts && swiftc -O figma-font-refresh.swift -o figma-font-refresh
+```
+
+The terminal or app running the agent needs Accessibility permission to move the cursor.
 
 ## Development
 
@@ -239,5 +272,6 @@ cd claude && npm install && npm run build
 ## Credits
 
 - [mkaralevich/pi-figma-labor](https://github.com/mkaralevich/pi-figma-labor) and [mkaralevich/figma-labor](https://github.com/mkaralevich/figma-labor): the pi extension, bridge, skills and Figma plugin this fork builds on.
+- [RightFont](https://rightfontapp.com): the font manager whose MCP server drives font activation.
 - [ptnza/Moodboard-3000](https://github.com/ptnza/Moodboard-3000): the moodboard layout plugin that `moodboard` reimplements through Labor. Get the real plugin on [Figma Community](https://www.figma.com/community/plugin/1616902199522165388).
 

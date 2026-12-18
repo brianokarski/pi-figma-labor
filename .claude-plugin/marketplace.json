@@ -1,5 +1,6 @@
 {
   "name": "pi-figma-labor",
+  "description": "Brian Okarski's fork of pi-figma-labor: drive Figma from Claude Code through the Labor plugin.",
   "owner": { "name": "Brian Okarski", "url": "https://github.com/brianokarski" },
   "plugins": [
     {

@@ -120,7 +120,7 @@ frame.counterAxisSpacing = 8;
 - Common causes:
   - wrong node ID
   - 0–255 colors instead of 0–1
-  - font not loaded
+  - font not loaded: usually inactive in RightFont. Use the `rightfont` skill (search, activate temporarily, make Figma see it). Never substitute a font silently
   - sizing set before append/insert
 - Long creation scripts can fail silently
   - if a script is larger than roughly 40 lines of node creation, split it into smaller scripts

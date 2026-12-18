@@ -188,6 +188,10 @@ title.fontSize = 14;
 title.fills = [{ type: "SOLID", opacity: 0.96, color: { r: 0, g: 0, b: 0 } }];
 ```
 
+## Fonts
+
+- If a font named in the task isn't in `figma.listAvailableFontsAsync()`, use the `rightfont` skill to activate it before building. Never substitute a font silently
+
 ## Inserting into existing layouts
 
 - Use parent auto-layout instead of manual positioning when possible
@@ -274,6 +278,7 @@ return { ok: true, id: test.id, children: parent.children.length };
 - Fills and strokes are reassigned, not mutated in place
 - `layoutSizingHorizontal` and `layoutSizingVertical` are set after append/insert
 - `loadFontAsync()` is called before text changes
+- Named fonts that weren't loaded were activated through the `rightfont` skill, never swapped
 - `resize()` is called before sizing modes if both are needed
 - `lineHeight` and `letterSpacing` use `{ unit, value }`
 - Every script returns all created IDs
