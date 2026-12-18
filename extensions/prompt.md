@@ -78,12 +78,10 @@ Re-read affected nodes when layout or visibility matters. Do not report success 
   - `labor_create_component_set`
   - `labor_clone_node`
   - `labor_scale_node`
-- Do not use `use_figma`
-  - server-side limitations cause silent failures
-  - no `set_currentPage`
-  - timeouts on large operations
-  - no cross-page access
-- The labor bridge does not have those restrictions
+- Prefer Labor over `use_figma` (Figma's remote MCP). Tested 2026-12-18: `use_figma` handles batch edits, page switching (`setCurrentPageAsync`), FigJam and Slides, but it runs in a headless copy of the file on Figma's servers
+  - it can't load local fonts (only Figma's cloud fonts), so it can't set or even edit text in a font from the user's Mac
+  - it doesn't see the user's selection, current page or viewport
+  - each call is a ~10s round-trip vs. milliseconds through Labor
 
 ## Script results
 

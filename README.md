@@ -107,6 +107,23 @@ MCP tools are preferred for reading. If MCP is unavailable, Labor will use Figma
 | `get_metadata`       | `labor_get_children` + `labor_run_script`                         |
 | `get_variable_defs`  | `labor_run_script`                                                |
 
+### Labor vs Figma's remote MCP (`use_figma`)
+
+Figma's own MCP can now edit files too. Tested side by side on 2026-12-18:
+
+| Task | Figma MCP | Labor |
+| ---- | --------- | ----- |
+| Build 3 pages and 520 layers | ✓ | ✓ |
+| Rename 500 layers | ✓ ~11s per call | ✓ ~0.1s |
+| Build on another page | ✓ | ✓ |
+| FigJam and Slides edits | ✓ | ✓ |
+| Use a font from your Mac (e.g. turned on in RightFont) | ✗ cloud fonts only, can't even edit text set in a local font | ✓ |
+| See your selection and current page | ✗ runs in its own headless copy | ✓ |
+
+Use Figma's MCP when you want no setup or its AI tools (image generation, HTML → Figma). Use Labor for
+local fonts, live selection, fast iteration, and anything that combines Figma with other tools on your machine.
+
+
 ## Available tools
 
 | Tool                              | Description                                                    |
