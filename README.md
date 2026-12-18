@@ -188,6 +188,7 @@ Not in [upstream](https://github.com/mkaralevich/pi-figma-labor); added in this 
 | ----------- | ----------- |
 | `moodboard` | Arrange selected images into a moodboard without cropping (justified rows, masonry, contain). Based on [Moodboard 3000](https://github.com/ptnza/Moodboard-3000) by [@ptnza](https://github.com/ptnza). See [Moodboards](#moodboards) |
 | `rightfont` | Turn on fonts a task names through the [RightFont](https://rightfontapp.com) MCP, and make the open Figma file pick them up, instead of falling back to Inter. See [Fonts (RightFont)](#fonts-rightfont) |
+| `figma-workflow` | Run bigger Figma jobs with both Labor and Figma's remote MCP: which tool does each step, handing work between them by node ID, and end-to-end processes (new design, review comments, library components, design → code, moodboards, diagrams). See [Labor vs Figma's remote MCP](#labor-vs-figmas-remote-mcp-use_figma) |
 
 ## Fonts (RightFont)
 
