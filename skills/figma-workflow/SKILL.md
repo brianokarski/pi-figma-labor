@@ -111,7 +111,14 @@ skip the MCP ones; say which steps were skipped.
    2048px; MCP `generate_image` for quick text-only options, after asking about credits.
 3. Labor arranges, MCP `save_file_version`.
 
-### 7. Diagrams and workshops (FigJam)
+### 7. Type exploration ("iterate on these layouts with X")
+
+1. Labor: read the selected layouts.
+2. `rightfont` skill, Type exploration section: activate the family or set, refresh Figma,
+   warm up, run `type-iterate.js`. Figma's MCP can't do this step: it has no local fonts.
+3. MCP `save_file_version` ("Type exploration: X"), then `get_screenshot` of the result.
+
+### 8. Diagrams and workshops (FigJam)
 
 1. MCP `generate_diagram` from Mermaid for flowcharts, sequences, gantt charts and ERDs.
 2. Labor (`figjam-create`) to restyle, add stickies and sections, regroup.

@@ -1,6 +1,6 @@
 ---
 name: rightfont
-description: Use when a Figma task names a font that isn't loaded, or loadFontAsync fails. Finds the font in RightFont through its MCP server, activates it temporarily (or from Google Fonts), makes the open Figma file pick it up, and never substitutes another font silently. Also use to turn fonts on or off for a Figma job.
+description: Use when a Figma task names a font that isn't loaded, or loadFontAsync fails, or asks to iterate on layouts with a typeface or a RightFont set ("try these layouts in ABC Arizona", "use every font in my Greatest Hits set"). Finds the font in RightFont through its MCP server, activates it temporarily (or from Google Fonts), makes the open Figma file pick it up, and never substitutes another font silently. Also use to turn fonts on or off for a Figma job.
 ---
 
 # RightFont → Figma
@@ -40,6 +40,38 @@ to Inter or any other font silently. Resolve it through the `rightfont` MCP firs
 
 Family names must match exactly what Figma lists (e.g. `00 Wagram Display Non-Commercial`,
 not `Wagram`). Use RightFont's `family` and `style` fields as-is.
+
+## Type exploration: "iterate on these layouts with…"
+
+For prompts like "iterate on these layouts using ABC Arizona" or "…with every typeface in my
+Greatest Hits set". Each typeface gets a row of copies of the layouts, with every text range
+switched to the closest style (weight + italic) in that typeface. Size, spacing and colour stay.
+
+1. **Layouts:** the user's selection (Labor `figma.currentPage.selection`), or named frames.
+   Nothing selected → ask.
+2. **Typefaces:**
+   - A family name: `search_fonts({ query, families: true })`, then search again without
+     `families` for each style's `ref`. Skip the `… Variable` duplicates unless asked.
+   - A RightFont set: `list_libraries` for the path (e.g. `★ Picks/Greatest Hits`), then
+     `activate_fonts({ font_set, permanent: false })` turns the whole set on in one call.
+     `list_font_set_fonts` gives the family names.
+   - A tag: `activate_fonts({ tag, permanent: false })`.
+   - More than ~30 rows (a superfamily counts once per sub-family): list them and ask which.
+3. **Activate + refresh** as in the steps above, one batch, then wait until
+   `listAvailableFontsAsync()` lists every family.
+4. **Warm up, one family per call:** run `scripts/type-iterate.js` with `warmOnly: true`.
+   Figma sometimes takes 5–60s to load a local font and freezes the plugin meanwhile, so a
+   call can hit Labor's 60s timeout. Just repeat it; the load finishes inside Figma and is
+   cached. Give up on a family after 3 tries and say so.
+5. **Build:** run `scripts/type-iterate.js` once with all families (batches of ~8 with
+   `into: <frame id>` for big sets). It returns per row: `swaps`, `fails`, and `approx`.
+6. **Report:** rows with `approx > 0` don't have a matching weight or italic, so they flatten
+   the hierarchy (one-style display faces). Say which. Screenshot the result frame.
+
+Run the script by reading the file and sending it through `labor_run_script` with one line
+before it: `const ARGS = { families: ["ABC Arizona"], title: "ABC Arizona" };`. Other options
+are documented at the top of the file. Tested 2026-12-18: ABC Arizona (5 sub-families) and a
+16-row set rendered in under 1s once warm.
 
 ## Cleanup
 
