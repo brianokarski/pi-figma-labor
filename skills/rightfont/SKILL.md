@@ -57,6 +57,13 @@ switched to the closest style (weight + italic) in that typeface. Size, spacing 
      `list_font_set_fonts` gives the family names.
    - A tag: `activate_fonts({ tag, permanent: false })`.
    - More than ~30 rows (a superfamily counts once per sub-family): list them and ask which.
+   - **Check character coverage:** `get_font_info` on one style per family. `glyph_count`
+     under ~95 can't set basic Latin (A–Z, a–z, 0–9, punctuation): missing characters
+     render **blank**, with no error. Hand-drawn and display faces are often like this
+     (tested: 44–71 glyphs, rows came out mostly empty). Tell the user which families are
+     partial and ask: skip them, or include them for headlines only.
+   - Watch for name clashes: a family name can match a system font too (a "Kai" row
+     rendered as a different, system Kai). Compare `sources` from `search_fonts`.
 3. **Activate + refresh** as in the steps above, one batch, then wait until
    `listAvailableFontsAsync()` lists every family.
 4. **Warm up, one family per call:** run `scripts/type-iterate.js` with `warmOnly: true`.
@@ -65,7 +72,9 @@ switched to the closest style (weight + italic) in that typeface. Size, spacing 
    cached. Give up on a family after 3 tries and say so.
 5. **Build:** run `scripts/type-iterate.js` once with all families (batches of ~8 with
    `into: <frame id>` for big sets). It returns per row: `swaps`, `fails`, and `approx`.
-6. **Report:** rows with `approx > 0` don't have a matching weight or italic, so they flatten
+6. **Check the picture, not just the numbers:** `swaps` counts ranges set, not glyphs drawn.
+   Screenshot the result frame and look for blank or broken rows before reporting.
+7. **Report:** rows with `approx > 0` don't have a matching weight or italic, so they flatten
    the hierarchy (one-style display faces). Say which. Screenshot the result frame.
 
 Run the script by reading the file and sending it through `labor_run_script` with one line
